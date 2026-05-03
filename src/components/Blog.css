@@ -1,0 +1,64 @@
+.blog-section { padding: 100px 24px; }
+
+.blog-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+}
+
+.blog-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  transition: all 0.3s;
+  opacity: 0;
+  transform: translateY(16px);
+  cursor: pointer;
+  box-shadow: var(--shadow-xs);
+}
+
+.blog-card.animate-in { opacity: 1; transform: translateY(0); }
+.blog-card:hover { transform: translateY(-3px); box-shadow: var(--shadow-lg); }
+.blog-card:hover .blog-read-link { color: var(--primary); gap: 10px; }
+
+.blog-card-top { display: flex; align-items: center; justify-content: space-between; }
+
+.blog-tag {
+  font-size: 10px; font-weight: 700;
+  padding: 3px 8px; border-radius: 5px;
+  border: 1px solid;
+  text-transform: uppercase; letter-spacing: 0.5px;
+}
+
+.blog-read-time { font-size: 11px; color: var(--text-light); }
+
+.blog-card h3 { font-size: 15px; font-weight: 700; color: var(--text-dark); line-height: 1.4; }
+.blog-card p { font-size: 13px; color: var(--text-muted); line-height: 1.7; flex: 1; }
+
+.blog-card-footer {
+  display: flex; align-items: center; justify-content: space-between;
+  padding-top: 12px; border-top: 1px solid var(--border);
+}
+
+.blog-author { display: flex; align-items: center; gap: 6px; font-size: 12px; color: var(--text-body); font-weight: 500; }
+.blog-author-avatar { width: 24px; height: 24px; border-radius: 50%; background: var(--gradient-1); display: flex; align-items: center; justify-content: center; font-size: 9px; font-weight: 700; color: white; }
+.blog-date { font-size: 11px; color: var(--text-light); }
+
+.blog-read-link { display: flex; align-items: center; gap: 4px; font-size: 12px; font-weight: 600; color: var(--text-light); transition: all 0.3s; }
+
+@media (max-width: 900px) {
+  .blog-grid { grid-template-columns: 1fr 1fr; }
+}
+
+@media (max-width: 768px) {
+  .blog-section { padding: 60px 16px; }
+  .blog-card { padding: 18px; gap: 10px; }
+  .blog-card h3 { font-size: 14px; }
+  .blog-card p { font-size: 12px; }
+}
+
+@media (max-width: 600px) { .blog-grid { grid-template-columns: 1fr; } }

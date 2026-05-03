@@ -1,0 +1,84 @@
+.about-section { padding: 100px 24px; background: var(--bg-alt); }
+
+.about-story { display: grid; grid-template-columns: 1.3fr 0.7fr; gap: 16px; margin-bottom: 56px; }
+
+.about-story-content,
+.about-milestones {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: 28px;
+  box-shadow: var(--shadow-xs);
+}
+
+.about-story-content h3, .about-milestones h3 { font-size: 18px; font-weight: 700; color: var(--text-dark); margin-bottom: 14px; }
+.about-story-content p { font-size: 14px; color: var(--text-body); line-height: 1.8; margin-bottom: 14px; }
+.about-story-content p:last-child { margin-bottom: 0; }
+
+.milestone-list { display: flex; flex-direction: column; gap: 18px; position: relative; padding-left: 22px; }
+.milestone-list::before { content: ''; position: absolute; left: 5px; top: 4px; bottom: 4px; width: 2px; background: var(--border); border-radius: 1px; }
+
+.milestone-item { position: relative; display: flex; align-items: baseline; gap: 10px; }
+.milestone-dot { position: absolute; left: -22px; top: 5px; width: 12px; height: 12px; border-radius: 50%; background: var(--primary); border: 2px solid white; box-shadow: 0 0 0 2px var(--primary-light); }
+.milestone-year { font-size: 13px; font-weight: 700; color: var(--primary); min-width: 36px; }
+.milestone-event { font-size: 13px; color: var(--text-body); line-height: 1.5; }
+
+.team-heading { font-size: 22px; font-weight: 700; color: var(--text-dark); text-align: center; margin-bottom: 28px; }
+
+.team-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; margin-bottom: 56px; }
+
+.team-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: 24px;
+  text-align: center;
+  transition: all 0.3s;
+  opacity: 0;
+  transform: translateY(16px);
+  box-shadow: var(--shadow-xs);
+}
+
+.team-card.animate-in { opacity: 1; transform: translateY(0); }
+.team-card:hover { transform: translateY(-3px); box-shadow: var(--shadow-md); }
+
+.team-avatar { width: 52px; height: 52px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 16px; color: white; margin: 0 auto 14px; }
+.team-card h4 { font-size: 15px; font-weight: 700; color: var(--text-dark); margin-bottom: 3px; }
+.team-role { font-size: 12px; color: var(--primary); font-weight: 600; display: block; margin-bottom: 10px; }
+.team-card p { font-size: 12px; color: var(--text-muted); line-height: 1.6; }
+
+.about-values { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+
+.value-item {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: 24px;
+  text-align: center;
+  box-shadow: var(--shadow-xs);
+}
+
+.value-icon { width: 46px; height: 46px; border-radius: var(--radius-md); display: flex; align-items: center; justify-content: center; margin: 0 auto 14px; }
+.value-item h4 { font-size: 15px; font-weight: 700; color: var(--text-dark); margin-bottom: 6px; }
+.value-item p { font-size: 13px; color: var(--text-muted); line-height: 1.7; }
+
+.fade-card { opacity: 0; transform: translateY(16px); transition: opacity 0.5s, transform 0.5s; }
+.fade-card.animate-in { opacity: 1; transform: translateY(0); }
+
+@media (max-width: 900px) { .about-story { grid-template-columns: 1fr; } .team-grid { grid-template-columns: repeat(2, 1fr); } .about-values { grid-template-columns: 1fr; } }
+
+@media (max-width: 768px) {
+  .about-section { padding: 60px 16px; }
+  .about-story-content, .about-milestones { padding: 20px; }
+  .about-story-content h3, .about-milestones h3 { font-size: 16px; }
+  .about-story-content p { font-size: 13px; }
+  .team-heading { font-size: 20px; }
+  .team-card { padding: 20px; }
+  .team-avatar { width: 46px; height: 46px; font-size: 14px; }
+  .team-card h4 { font-size: 14px; }
+  .value-item { padding: 20px; }
+  .about-story { margin-bottom: 40px; }
+  .team-grid { margin-bottom: 40px; }
+}
+
+@media (max-width: 500px) { .team-grid { grid-template-columns: 1fr; } }
